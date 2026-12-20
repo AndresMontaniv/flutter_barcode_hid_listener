@@ -84,8 +84,7 @@ class BarcodeKeyboardListener extends StatefulWidget {
   });
 
   @override
-  State<BarcodeKeyboardListener> createState() =>
-      _BarcodeKeyboardListenerState();
+  State<BarcodeKeyboardListener> createState() => _BarcodeKeyboardListenerState();
 }
 
 class _BarcodeKeyboardListenerState extends State<BarcodeKeyboardListener> with WidgetsBindingObserver {
@@ -115,8 +114,7 @@ class _BarcodeKeyboardListenerState extends State<BarcodeKeyboardListener> with 
         bool isTextFieldActive = false;
         if (widget.autoPauseOnFocus) {
           final focus = FocusManager.instance.primaryFocus;
-          isTextFieldActive = focus?.context?.findAncestorWidgetOfExactType<EditableText>() != null ||
-                              focus?.context?.widget is EditableText;
+          isTextFieldActive = focus?.context?.findAncestorWidgetOfExactType<EditableText>() != null || focus?.context?.widget is EditableText;
         }
         if (!isTextFieldActive) {
           _service.start();
@@ -138,9 +136,7 @@ class _BarcodeKeyboardListenerState extends State<BarcodeKeyboardListener> with 
     if (ModalRoute.of(context)?.isCurrent != true) return;
 
     final focus = FocusManager.instance.primaryFocus;
-    final isTextFieldActive =
-        focus?.context?.findAncestorWidgetOfExactType<EditableText>() != null ||
-        focus?.context?.widget is EditableText;
+    final isTextFieldActive = focus?.context?.findAncestorWidgetOfExactType<EditableText>() != null || focus?.context?.widget is EditableText;
 
     if (isTextFieldActive) {
       _service.stop();

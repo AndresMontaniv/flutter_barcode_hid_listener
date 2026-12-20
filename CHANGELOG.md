@@ -1,3 +1,7 @@
+## 1.1.1
+
+* Formatting only: ran `dart format` on all Dart files so they match the formatter settings in `analysis_options.yaml`. No behavior or public API changes.
+
 ## 1.1.0
 
 **Core Engine Upgrade: Lifecycle & Safety**
