@@ -52,11 +52,11 @@ class BarcodeScannerConfig {
     this.enableDebugLogs = false,
     this.maxBufferLength = 128,
   }) : assert(
-         maxBufferLength >= 10 && maxBufferLength <= 256,
-         'maxBufferLength must be between 10 and 256 characters. '
-         'HID keyboard streaming is optimized for lightweight 1D retail barcodes; '
-         'payloads exceeding 256 characters experience severe latency and timeout risks.',
-       );
+          maxBufferLength >= 10 && maxBufferLength <= 256,
+          'maxBufferLength must be between 10 and 256 characters. '
+          'HID keyboard streaming is optimized for lightweight 1D retail barcodes; '
+          'payloads exceeding 256 characters experience severe latency and timeout risks.',
+        );
 
   @override
   bool operator ==(Object other) =>

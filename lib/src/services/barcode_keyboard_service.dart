@@ -47,8 +47,8 @@ class BarcodeKeyboardService {
   Stream<BarcodeRejection> get rejectionStream => _rejectionController.stream;
 
   /// Begins intercepting hardware keystrokes.
-  /// 
-  /// This method is idempotent. Calling it multiple times will safely 
+  ///
+  /// This method is idempotent. Calling it multiple times will safely
   /// enforce exclusive handler ownership without duplicating listeners.
   void start() {
     if (_isRunning) return;
@@ -66,18 +66,18 @@ class BarcodeKeyboardService {
   }
 
   /// Safely detaches from the global keyboard stream.
-  /// 
+  ///
   /// Must be called during the teardown phase of the consuming Cubit or Provider
   /// to ensure cleanly disposed stream subscriptions.
   void stop() {
     if (!_isRunning) return;
     _isRunning = false;
-    
+
     // Release static ownership if this instance was the active one
     if (_activeInstance == this) {
       _activeInstance = null;
     }
-    
+
     HardwareKeyboard.instance.removeHandler(_handleKeyEvent);
   }
 

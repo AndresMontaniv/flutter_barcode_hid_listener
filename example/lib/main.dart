@@ -72,10 +72,14 @@ class _ScannerTestScreenState extends State<ScannerTestScreen> {
     _barcodeService = BarcodeKeyboardService(config);
 
     // 3. Subscribe to the barcode stream.
-    _barcodeSubscription = _barcodeService.barcodeStream.listen(_processCapture);
+    _barcodeSubscription = _barcodeService.barcodeStream.listen(
+      _processCapture,
+    );
 
     // 4. Subscribe to the rejection stream.
-    _rejectionSubscription = _barcodeService.rejectionStream.listen(_processRejection);
+    _rejectionSubscription = _barcodeService.rejectionStream.listen(
+      _processRejection,
+    );
 
     // 5. PROACTIVE GLOBAL FOCUS GATEKEEPER
     //    Listen to global focus changes. If any EditableText (the inner engine
@@ -99,7 +103,9 @@ class _ScannerTestScreenState extends State<ScannerTestScreen> {
 
     final focus = FocusManager.instance.primaryFocus;
 
-    final isTextFieldActive = focus?.context?.findAncestorWidgetOfExactType<EditableText>() != null || focus?.context?.widget is EditableText;
+    final isTextFieldActive =
+        focus?.context?.findAncestorWidgetOfExactType<EditableText>() != null ||
+        focus?.context?.widget is EditableText;
 
     if (isTextFieldActive) {
       _barcodeService.stop();
@@ -169,7 +175,10 @@ class _ScannerTestScreenState extends State<ScannerTestScreen> {
 
   /// Validates a manually entered barcode string against [allowedFormats],
   /// mirroring the hardware-wedge normalization performed by [BarcodeKeyboardService].
-  BarcodeResult _validateManualInput(String rawValue, List<BarcodeFormat> allowedFormats) {
+  BarcodeResult _validateManualInput(
+    String rawValue,
+    List<BarcodeFormat> allowedFormats,
+  ) {
     if (rawValue.isEmpty) {
       return const BarcodeRejection('', RejectionReason.empty);
     }
@@ -184,7 +193,9 @@ class _ScannerTestScreenState extends State<ScannerTestScreen> {
     }
 
     // Stage 1: Check against allowed formats
-    final allowedToTest = allowedFormats.isNotEmpty ? allowedFormats : BarcodeFormat.values;
+    final allowedToTest = allowedFormats.isNotEmpty
+        ? allowedFormats
+        : BarcodeFormat.values;
     final allowedFormat = BarcodeFormat.detectFormat(code, allowedToTest);
 
     if (allowedFormat != BarcodeFormat.unknown) {
@@ -193,13 +204,24 @@ class _ScannerTestScreenState extends State<ScannerTestScreen> {
 
     // Stage 2: Check if it's a known but disallowed format
     if (allowedFormats.isNotEmpty) {
-      final knownFormat = BarcodeFormat.detectFormat(code, BarcodeFormat.values);
+      final knownFormat = BarcodeFormat.detectFormat(
+        code,
+        BarcodeFormat.values,
+      );
       if (knownFormat != BarcodeFormat.unknown) {
-        return BarcodeRejection(code, RejectionReason.disallowedFormat, knownFormat);
+        return BarcodeRejection(
+          code,
+          RejectionReason.disallowedFormat,
+          knownFormat,
+        );
       }
     }
 
-    return BarcodeRejection(code, RejectionReason.unsupportedFormat, BarcodeFormat.unknown);
+    return BarcodeRejection(
+      code,
+      RejectionReason.unsupportedFormat,
+      BarcodeFormat.unknown,
+    );
   }
 
   // ── Build ──────────────────────────────────────────────────────────────
@@ -327,13 +349,18 @@ class _ScannerTestScreenState extends State<ScannerTestScreen> {
                               ),
                               subtitle: Text(
                                 record.format.name.toUpperCase(),
-                                style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w600),
+                                style: TextStyle(
+                                  color: theme.colorScheme.primary,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                               trailing: Text(_formatTimestamp(timestamp)),
                             );
                           case BarcodeRejection():
                             final format = record.format?.name.toUpperCase();
-                            final subtitle = format != null ? '$format (${record.reason.name})' : record.reason.name;
+                            final subtitle = format != null
+                                ? '$format (${record.reason.name})'
+                                : record.reason.name;
                             return ListTile(
                               leading: const Icon(
                                 Icons.disabled_by_default_outlined,

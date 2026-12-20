@@ -34,11 +34,7 @@ class BarcodeCapture extends BarcodeResult {
   const BarcodeCapture(super.rawValue, this.format);
 
   @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is BarcodeCapture &&
-          rawValue == other.rawValue &&
-          format == other.format;
+  bool operator ==(Object other) => identical(this, other) || other is BarcodeCapture && rawValue == other.rawValue && format == other.format;
 
   @override
   int get hashCode => Object.hash(rawValue, format);
@@ -53,7 +49,7 @@ class BarcodeRejection extends BarcodeResult {
   final RejectionReason reason;
 
   /// The detected format of the rejected scan, if applicable.
-  /// 
+  ///
   /// This is populated when [reason] is [RejectionReason.disallowedFormat]
   /// or [RejectionReason.deduplicated].
   final BarcodeFormat? format;
@@ -63,11 +59,7 @@ class BarcodeRejection extends BarcodeResult {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is BarcodeRejection &&
-          runtimeType == other.runtimeType &&
-          rawValue == other.rawValue &&
-          reason == other.reason &&
-          format == other.format;
+      other is BarcodeRejection && runtimeType == other.runtimeType && rawValue == other.rawValue && reason == other.reason && format == other.format;
 
   @override
   int get hashCode => Object.hash(rawValue, reason, format);

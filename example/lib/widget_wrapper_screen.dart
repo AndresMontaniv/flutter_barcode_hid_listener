@@ -94,10 +94,18 @@ class _WidgetWrapperScreenState extends State<WidgetWrapperScreen> {
 
     final knownFormat = BarcodeFormat.detectFormat(code, BarcodeFormat.values);
     if (knownFormat != BarcodeFormat.unknown) {
-      return BarcodeRejection(code, RejectionReason.disallowedFormat, knownFormat);
+      return BarcodeRejection(
+        code,
+        RejectionReason.disallowedFormat,
+        knownFormat,
+      );
     }
 
-    return BarcodeRejection(code, RejectionReason.unsupportedFormat, BarcodeFormat.unknown);
+    return BarcodeRejection(
+      code,
+      RejectionReason.unsupportedFormat,
+      BarcodeFormat.unknown,
+    );
   }
 
   void _onManualSubmit() {
@@ -161,14 +169,18 @@ class _WidgetWrapperScreenState extends State<WidgetWrapperScreen> {
                               ),
                               Switch(
                                 value: _isListeningEnabled,
-                                onChanged: (val) => setState(() => _isListeningEnabled = val),
+                                onChanged: (val) =>
+                                    setState(() => _isListeningEnabled = val),
                               ),
                             ],
                           ),
                         ],
                       ),
                       const SizedBox(height: 8),
-                      Text('Recent barcode:', style: theme.textTheme.labelMedium),
+                      Text(
+                        'Recent barcode:',
+                        style: theme.textTheme.labelMedium,
+                      ),
                       const SizedBox(height: 4),
                       SelectableText(
                         _recentBarcode,
@@ -251,7 +263,9 @@ class _WidgetWrapperScreenState extends State<WidgetWrapperScreen> {
                                 ),
                                 title: Text(
                                   record.rawValue,
-                                  style: const TextStyle(fontFamily: 'monospace'),
+                                  style: const TextStyle(
+                                    fontFamily: 'monospace',
+                                  ),
                                 ),
                                 subtitle: Text(
                                   record.format.name.toUpperCase(),
@@ -263,20 +277,23 @@ class _WidgetWrapperScreenState extends State<WidgetWrapperScreen> {
                                 trailing: Text(_formatTimestamp(timestamp)),
                               );
                             case BarcodeRejection():
-                              final isDisallowed = record.reason == RejectionReason.disallowedFormat;
-                              final isDeduplicated = record.reason == RejectionReason.deduplicated;
+                              final isDisallowed =
+                                  record.reason ==
+                                  RejectionReason.disallowedFormat;
+                              final isDeduplicated =
+                                  record.reason == RejectionReason.deduplicated;
 
                               final Color badgeColor = isDisallowed
                                   ? theme.colorScheme.tertiary
                                   : isDeduplicated
-                                      ? theme.colorScheme.outline
-                                      : theme.colorScheme.error;
+                                  ? theme.colorScheme.outline
+                                  : theme.colorScheme.error;
 
                               final String reasonLabel = isDisallowed
                                   ? 'BLOCKED FORMAT (${record.format?.name.toUpperCase() ?? "UNKNOWN"})'
                                   : isDeduplicated
-                                      ? 'DEDUPLICATED (IGNORED)'
-                                      : 'UNSUPPORTED SYMBOLOGY';
+                                  ? 'DEDUPLICATED (IGNORED)'
+                                  : 'UNSUPPORTED SYMBOLOGY';
 
                               return ListTile(
                                 leading: Icon(

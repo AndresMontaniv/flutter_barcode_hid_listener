@@ -23,17 +23,15 @@ void main() {
     });
 
     test('dispose() clears _activeInstance when paused', () {
-      final service = BarcodeKeyboardService(const BarcodeScannerConfig())
-        ..start();
+      final service = BarcodeKeyboardService(const BarcodeScannerConfig())..start();
       expect(service.isActive, isTrue);
 
       service.stop(); // Paused
       expect(service.isActive, isFalse);
 
       service.dispose();
-      
-      final serviceB = BarcodeKeyboardService(const BarcodeScannerConfig())
-        ..start();
+
+      final serviceB = BarcodeKeyboardService(const BarcodeScannerConfig())..start();
       expect(serviceB.isActive, isTrue);
       serviceB.dispose();
     });
@@ -52,7 +50,7 @@ void main() {
         BarcodeFormat.detectFormat('01234567', [BarcodeFormat.upcE]),
         BarcodeFormat.upcE,
       );
-      
+
       expect(
         BarcodeFormat.detectFormat('01234567', BarcodeFormat.values),
         BarcodeFormat.ean8, // Since ean8 comes first
